@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Product Page</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+      padding: 20px;
+      background-color: #fefefe;
+    }
+
+    .container {
+      display: flex;
+      max-width: 900px;
+      margin: auto;
+      gap: 30px;
+    }
+
+    .left img {
+      width: 500px;
+      border-radius: 20px;
+    }
+
+    .right {
+      flex: 1;
+    }
+
+    .product-name {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 22px;
+      color: green;
+      margin-top: 20px;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      margin-left: 10px;
+    }
+
+    .save {
+      font-size: 16px;
+      color: #e53935;
+      margin-top: 5px;
+    }
+
+    .desc {
+      margin: 15px 0;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: rgb(14, 187, 234);
+      color: white;
+      cursor: pointer;
+    }
+
+    a.payment-button {
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="left">
+    <img id="product-img" src="" alt="Product Image">
+  </div>
+  <div class="right">
+    <h1 class="product-name" id="product-name">Product Name</h1>
+
+    <div class="price">
+      ₹<span id="current-price">0</span>
+      <span class="old-price">₹<span id="old-price">0</span></span>
+      (<span id="discount">0</span>% OFF)
+    </div>
+
+    <div class="save" id="you-save">You Save ₹0</div>
+
+    <p class="desc" id="product-desc">Product description here</p>
+
+    <button onclick="handleBuy()">
+      <a class="payment-button">Buy Now</a>
+    </button>
+  </div>
+</div>
+
+<script>
+  // ====== PRODUCT DATA ======
+  const productData = {
+    name: "Letter Keychain",
+    image: "https://i.postimg.cc/8PtjFrN2/Whats-App-Image-2025-11-13-at-17-21-01-f874ea59.jpg",
+    mrp: 30,        // Original price
+    current: 19,    // Selling price
+    desc: "Matte Finish | Long Lasting | Natural Look",
+    paymentPage: "am2.html" // page to redirect after Buy
+  };
+
+  // ====== AUTO-CALCULATION ======
+  const discountPercent = Math.round(((productData.mrp - productData.current) / productData.mrp) * 100);
+  const youSave = productData.mrp - productData.current;
+
+  // ====== UPDATE HTML ======
+  document.getElementById('product-name').textContent = productData.name;
+  document.getElementById('product-img').src = productData.image;
+  document.getElementById('old-price').textContent = productData.mrp;
+  document.getElementById('current-price').textContent = productData.current;
+  document.getElementById('discount').textContent = discountPercent;
+  document.getElementById('you-save').textContent = `You Save ₹${youSave}`;
+  document.getElementById('product-desc').textContent = productData.desc;
+
+  // ====== BUY BUTTON LOGIC ======
+  function handleBuy() {
+    const isSignedIn = sessionStorage.getItem("userLoggedIn") === "true";
+
+    if (!isSignedIn) {
+      alert("Please signup first to buy this product.");
+      window.location.href = "signup.html"; // change as needed
+    } else {
+      window.location.href = productData.paymentPage; // redirect to payment page
+    }
+  }
+</script>
+
+</body>
+</html>

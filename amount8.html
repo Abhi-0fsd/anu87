@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Product Details</title>
+</head>
+<body>
+  
+<div class="container">
+  <div class="left">
+    <img src="https://i.postimg.cc/43XqNgLz/Whats-App-Image-2025-11-07-at-08-53-58-6ab0890f.jpg" alt="Wood Engraved Frame">
+  </div>
+
+  <div class="right">
+    <h1>Wood Engraved Frame</h1>
+
+    <p class="price">
+      ₹<span id="finalPrice"></span>
+      <span class="old-price">₹<span id="mrpPrice"></span></span> 
+      (<span id="discountText"></span>% OFF)
+    </p>
+
+    <p class="desc">Matte Finish | Long Lasting | Natural Look</p>
+
+    <a href="am7.html">
+      <button class="buy">Buy Now</button>
+    </a>
+  </div>
+</div>
+
+
+<style>
+body {
+  font-family: sans-serif;
+  padding: 29px;
+  background-color: #fefefe;
+}
+.container {
+  display: flex;
+  max-width: 900px;
+  margin: auto;
+  gap: 30px;
+}
+.left img {
+  width: 500px;
+  border-radius: 20px;
+}
+.right {
+  flex: 1;
+}
+.price {
+  font-size: 22px;
+  color: green;
+  margin-top: 20px;
+}
+.old-price {
+  text-decoration: line-through;
+  color: gray;
+  margin-left: 10px;
+}
+.desc {
+  margin: 15px 0;
+  font-size: 16px;
+}
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: rgb(14, 187, 234);
+  color: white;
+  cursor: pointer;
+}
+</style>
+
+<script>
+// 🔥 CHANGE ONLY THESE 2 VALUES
+let mrp = 330;         // Original price
+let discount = 50;     // Discount %
+
+// ---- AUTO CALCULATION ----
+let discountAmount = (mrp * discount) / 100;
+let final = Math.round(mrp - discountAmount);
+
+// ---- UPDATE HTML ----
+document.getElementById("mrpPrice").innerText = mrp;
+document.getElementById("discountText").innerText = discount;
+document.getElementById("finalPrice").innerText = final;
+</script>
+
+</body>
+</html>

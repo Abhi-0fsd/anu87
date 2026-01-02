@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NameVibe Keychain</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+      padding: 29px;
+      background-color: #fefefe;
+    }
+    .container {
+      display: flex;
+      max-width: 900px;
+      margin: auto;
+      gap: 30px;
+    }
+    .left img {
+      width: 500px;
+      border-radius: 20px;
+    }
+    .right {
+      flex: 1;
+    }
+    .price {
+      font-size: 22px;
+      color: green;
+      margin-top: 20px;
+    }
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      margin-left: 10px;
+    }
+    .save {
+      font-size: 16px;
+      color: #e53935; /* red */
+      margin-top: 5px;
+    }
+    .desc {
+      margin: 15px 0;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-right: 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: rgb(14, 187, 234);
+      color: white;
+      cursor: pointer;
+    }
+    a.payment-button {
+      color: white;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="left">
+    <img src="https://i.postimg.cc/QdMQBmwt/Whats-App-Image-2025-11-11-at-21-44-53-fcc15956.jpg" alt="NameVibe Keychain">
+  </div>
+  <div class="right">
+    <h1>NameVibe Keychain</h1>
+
+    <div class="price">
+      ₹<span id="current-price">0</span>
+      <span class="old-price">₹<span id="old-price">0</span></span>
+      (<span id="discount">0</span>% OFF)
+    </div>
+
+    <div class="save" id="you-save">You Save ₹0</div>
+
+    <p class="desc">Matte Finish | Long Lasting | Natural Look</p>
+
+    <!-- Buy button -->
+    <button class="buy" onclick="handleBuy()">
+      <a class="payment-button">Buy Now</a>
+    </button>
+  </div>
+</div>
+
+<script>
+  // ⭐ CHANGE ONLY THESE TWO VALUES ⭐
+  let mrp = 225;       // Original price
+  let current = 198;   // Selling price
+
+  // ---- AUTO CALCULATION ----
+  const discountPercent = Math.round(((mrp - current) / mrp) * 100);
+  const youSave = mrp - current;
+
+  // ---- UPDATE HTML ----
+  document.getElementById('old-price').textContent = mrp;
+  document.getElementById('current-price').textContent = current;
+  document.getElementById('discount').textContent = discountPercent;
+  document.getElementById('you-save').textContent = `You Save ₹${youSave}`;
+
+  // ---- BUY BUTTON LOGIC ----
+  function handleBuy() {
+    const isSignedIn = sessionStorage.getItem("userLoggedIn") === "true";
+
+    if (!isSignedIn) {
+      alert("Please signup first to buy this product.");
+      window.location.href = "signup.html"; // change as per your signup page
+    } else {
+      window.location.href = "a1.html"; // payment page
+    }
+  }
+</script>
+
+</body>
+</html>

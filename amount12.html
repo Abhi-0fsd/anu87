@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Product Details</title>
+</head>
+
+<body>
+  <div class="container">
+    <div class="left">
+      <img src="https://i.postimg.cc/JzQV7b8P/Whats-App-Image-2025-11-13-at-17-42-54-00c64266.jpg" alt="Cat Toy">
+    </div>
+
+    <div class="right">
+      <h1>Cat Toy</h1>
+
+      <p class="price">
+        ₹<span id="finalPrice"></span>
+        <span class="old-price">₹<span id="mrpPrice"></span></span>
+        (<span id="discountText"></span>% OFF)
+      </p>
+
+      <p class="desc">Matte Finish | Long Lasting | Natural Look</p>
+
+      <a href="am10.html">
+        <button class="buy">Buy Now</button>
+      </a>
+    </div>
+  </div>
+
+<style>
+  body{font-family:sans-serif;margin:20px;padding:29px;background:#fefefe;}
+  .container{display:flex;max-width:900px;margin:auto;gap:30px;}
+  .left img{width:500px;border-radius:20px;}
+  .right{flex:1;}
+  .price{font-size:22px;color:green;margin-top:20px;}
+  .old-price{text-decoration:line-through;color:gray;margin-left:6px;}
+  .desc{margin:15px 0;font-size:16px;}
+  button{padding:10px 20px;border:none;border-radius:5px;background:rgb(14,187,234);color:#fff;cursor:pointer;}
+  button:hover{opacity:.9;}
+</style>
+
+<script>
+  // 🔥 CHANGE ONLY THESE 🔥
+  let mrp = 250;       // Original price
+  let discount = 40;   // Discount %
+
+  // ---------- AUTO CALCULATION ----------
+  let discountAmount = (mrp * discount) / 100;
+  let finalPrice = Math.round(mrp - discountAmount); // rounded number
+
+  document.getElementById("mrpPrice").textContent = mrp;
+  document.getElementById("discountText").textContent = discount;
+  document.getElementById("finalPrice").textContent = finalPrice;
+</script>
+
+</body>
+</html>

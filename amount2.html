@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Product Details</title>
+</head>
+<body>
+  <div class="container">
+    <div class="left">
+      <img src="https://i.postimg.cc/Y0v1FPFv/IMG-20251228-214639.jpg" alt="Custom Keychain">
+    </div>
+
+    <div class="right">
+      <h1>Custom Name Tag Keychain</h1>
+
+      <p class="price">
+        ₹<span id="finalPrice"></span>
+        <span class="old-price">₹<span id="mrpPrice"></span></span>
+        (<span id="discountText"></span>% OFF)
+      </p>
+
+      <!-- 🔴 YOU SAVE LINE (AUTO CALC) -->
+      <p class="save" id="saveLine"></p>
+
+      <p class="desc">Matte Finish | Long Lasting | Natural Look</p>
+
+      <button class="buy" onclick="handleBuy()">Buy Now</button>
+    </div>
+  </div>
+
+<style>
+  body {font-family:sans-serif;margin:20px;padding:29px;background:#fefefe;}
+  .container {display:flex;max-width:900px;margin:auto;gap:30px;}
+  .left img {width:500px;border-radius:20px;}
+  .right {flex:1;}
+  h1{font-size:35px;margin-bottom:10px;}
+  .price {font-size:22px;color:green;margin-top:10px;}
+  .old-price {text-decoration:line-through;color:gray;margin-left:6px;}
+  .save{color:#ff3b3b;font-size:15px;font-weight:600;margin-top:3px;}
+  .desc{margin:15px 0;}
+  button {padding:10px 20px;border:none;border-radius:5px;
+          background:rgb(14,187,234);color:#fff;cursor:pointer;}
+  button:hover{opacity:.9;}
+</style>
+
+<script>
+
+  // 🔥 EDIT ONLY THESE TWO NUMBERS 🔥
+  let mrp = 70;      // Original price
+  let discount = 30;  // Discount %
+
+  // ---------- AUTO CALCULATION ----------
+  let discountAmount = (mrp * discount) / 100;
+  let finalPrice = (mrp - discountAmount).toFixed(0);
+
+  document.getElementById("mrpPrice").textContent = mrp;
+  document.getElementById("discountText").textContent = discount;
+  document.getElementById("finalPrice").textContent = finalPrice;
+
+  // ⭐ YOU SAVE LINE
+  document.getElementById("saveLine").textContent =
+    `You Save ₹${discountAmount.toFixed(0)}`;
+
+  // ---------- BUY BUTTON ----------
+  function handleBuy() {
+    const isSignedIn = sessionStorage.getItem("userLoggedIn") === "true";
+    if (!isSignedIn) {
+      alert("Please signup first to buy this product.");
+      window.location.href = "signup.html";
+    } else {
+      window.location.href = "a1.html";
+    }
+  }
+</script>
+
+</body>
+</html>

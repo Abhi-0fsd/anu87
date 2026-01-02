@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .image-box img {
+      max-width: 650px;
+      border-radius: 16px;
+    }
+
+    .text-box h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: green;
+      font-size: 22px;
+      margin: 10px 0;
+    }
+
+    .price del {
+      color: gray;
+      margin-left: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: rgb(14, 187, 234);
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="image-box">
+      <img src="https://i.postimg.cc/jjvL5yK0/Whats-App-Image-2025-11-07-at-10-54-50-03bd0c20.jpg" alt="Birthday Frame">
+    </div>
+
+    <div class="text-box">
+      <h2>Birthday Frame</h2>
+
+      <div class="price">
+        ₹<span id="finalPrice"></span>
+        <del>₹<span id="mrpPrice"></span></del>
+        (<span id="discountText"></span>% OFF)
+      </div>
+
+      <a href="am6.html">
+        <button>Buy Now</button>
+      </a>
+
+    </div>
+  </div>
+
+<script>
+// 🔥 CHANGE ONLY THESE 2 VALUES
+let mrp = 700;     // Original price
+let discount = 28; // Discount %
+
+// ---- AUTO CALCULATION ----
+let discountAmount = (mrp * discount) / 100;
+let final = Math.round(mrp - discountAmount);
+
+// ---- UPDATE HTML ----
+document.getElementById("mrpPrice").innerText = mrp;
+document.getElementById("discountText").innerText = discount;
+document.getElementById("finalPrice").innerText = final;
+</script>
+
+</body>
+</html>
